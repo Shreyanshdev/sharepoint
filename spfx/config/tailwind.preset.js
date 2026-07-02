@@ -37,6 +37,21 @@ module.exports = {
       borderRadius: t.radius,
       boxShadow: t.shadow,
       fontFamily: { sans: t.font.sans },
+      keyframes: {
+        'carousel-buttons-rise': {
+          '0%': { opacity: '0', transform: 'translateY(28px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'carousel-copy-fade': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'carousel-buttons-rise':
+          'carousel-buttons-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both',
+        'carousel-copy-fade': 'carousel-copy-fade 420ms ease-out 120ms both',
+      },
     },
   },
   plugins: [],

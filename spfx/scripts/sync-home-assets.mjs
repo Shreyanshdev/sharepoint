@@ -18,14 +18,13 @@ const mappings = [
   // Hero background — user SVG (topographic map)
   { from: 'hero/herobg.svg', to: 'herobg.svg' },
   { from: 'hero/exec-photo.png', to: 'exec-photo.png' },
-  { from: 'hero/exec-signature.svg', to: 'exec-signature.svg' },
   { from: 'hero/exec-signature.png', to: 'exec-signature.png' },
   { from: 'hero-background.jpg', to: 'hero-background.jpg' },
 
-  // Featured video carousel slides — user SVGs
-  { from: 'hero/hero1.svg', to: 'hero-slide-1.svg' },
-  { from: 'hero/hero2.svg', to: 'hero-slide-2.svg' },
-  { from: 'hero/hero3.svg', to: 'hero-slide-3.svg' },
+  // Featured video carousel slides — normalized 680×390 backgrounds from Figma refs
+  { from: 'hero/hero-slide-1.svg', to: 'hero-slide-1.svg' },
+  { from: 'hero/hero-slide-2.svg', to: 'hero-slide-2.svg' },
+  { from: 'hero/hero-slide-3.svg', to: 'hero-slide-3.svg' },
   { from: 'featured-video-thumb.jpg', to: 'featured-video-thumb.jpg' },
 
   // Quick link tile textures — user SVGs (+ png fallback for tile 3)

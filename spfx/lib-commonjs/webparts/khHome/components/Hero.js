@@ -23,29 +23,46 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Hero = exports.getHeroBackgroundStyle = void 0;
+exports.Hero = exports.HeroBackgroundLayers = void 0;
 const React = __importStar(require("react"));
 const homeAssets_1 = require("@shared/assets/home/homeAssets");
 /** Figma CDL exact signature dimensions (mask5_1858_69378). */
 const SIGNATURE_WIDTH_PX = 114.37;
 const SIGNATURE_HEIGHT_PX = 46.73;
-/** Left-side tint so hero copy stays readable over the SVG map texture. */
-const HERO_GRADIENT = 'linear-gradient(90deg, rgba(22, 27, 59, 0.92) 0%, rgba(22, 27, 59, 0.55) 45%, rgba(14, 43, 99, 0.15) 72%, transparent 100%)';
-function getHeroBackgroundStyle(config) {
-    var _a;
-    const bgUrl = ((_a = config.heroBackgroundUrl) === null || _a === void 0 ? void 0 : _a.trim()) || homeAssets_1.HERO_BACKGROUND_URL;
-    if (!bgUrl) {
-        return { backgroundColor: '#0E2B63' };
+/** Figma mask5 fill on hero — off-white signature stroke. */
+const SIGNATURE_FILL = '#EBECDC';
+/** Renders Figma CDL signature: image6 alpha mask + solid fill (not raw PNG colors). */
+const ExecSignature = ({ url }) => (React.createElement("span", { className: "kh-ml-1 kh-inline-block kh-shrink-0", style: {
+        width: SIGNATURE_WIDTH_PX,
+        height: SIGNATURE_HEIGHT_PX,
+        backgroundColor: SIGNATURE_FILL,
+        WebkitMaskImage: `url("${url}")`,
+        maskImage: `url("${url}")`,
+        WebkitMaskSize: '100% 100%',
+        maskSize: '100% 100%',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskPosition: 'center',
+        maskPosition: 'center',
+    }, "aria-hidden": true }));
+/** Figma CDL hero band — base + cyan multiply overlay, then 20% map texture. */
+const HERO_BASE_GRADIENT = 'linear-gradient(180deg, #004F9F 0%, #0E2B63 100%)';
+const HERO_CYAN_OVERLAY = 'linear-gradient(180deg, rgba(0, 79, 159, 0.5) 0%, rgba(0, 177, 235, 0.5) 100%)';
+/** Layered hero backdrop matching Figma CDL stack (gradients under map at 20% opacity). */
+const HeroBackgroundLayers = ({ heroBackgroundUrl, }) => {
+    const mapUrl = (heroBackgroundUrl === null || heroBackgroundUrl === void 0 ? void 0 : heroBackgroundUrl.trim()) || homeAssets_1.HERO_BACKGROUND_URL;
+    if (!mapUrl) {
+        return (React.createElement("div", { className: "kh-pointer-events-none kh-absolute kh-inset-0", style: { background: HERO_BASE_GRADIENT }, "aria-hidden": true }));
     }
-    return {
-        backgroundImage: `${HERO_GRADIENT}, url("${bgUrl}")`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center top',
-    };
-}
-exports.getHeroBackgroundStyle = getHeroBackgroundStyle;
+    return (React.createElement(React.Fragment, null,
+        React.createElement("div", { className: "kh-pointer-events-none kh-absolute kh-inset-0", style: { background: HERO_BASE_GRADIENT }, "aria-hidden": true }),
+        React.createElement("div", { className: "kh-pointer-events-none kh-absolute kh-inset-0", style: { background: HERO_CYAN_OVERLAY, mixBlendMode: 'multiply' }, "aria-hidden": true }),
+        React.createElement("div", { className: "kh-pointer-events-none kh-absolute kh-inset-0 kh-overflow-hidden", "aria-hidden": true },
+            React.createElement("img", { src: mapUrl, alt: "", className: "kh-h-full kh-w-full kh-object-cover kh-object-top" }))));
+};
+exports.HeroBackgroundLayers = HeroBackgroundLayers;
 /**
- * FR-HOM-1 — Figma hero executive row: 64px portrait, role + name, 114×47 signature.
+ * FR-HOM-1 — Figma hero: headline stack, body copy, executive row (64px photo + name block + signature).
  */
 const Hero = ({ config }) => {
     var _a, _b;
@@ -56,19 +73,18 @@ const Hero = ({ config }) => {
         Boolean(config.execSignatureTitle) ||
         Boolean(photoUrl) ||
         Boolean(signatureUrl);
-    return (React.createElement("div", { className: "kh-flex kh-h-full kh-flex-col kh-justify-center kh-gap-8 kh-py-4" },
-        React.createElement("div", { className: "kh-flex kh-flex-col kh-gap-5" },
-            React.createElement("h1", { className: "kh-flex kh-flex-col kh-gap-1 kh-leading-tight" },
-                React.createElement("span", { className: "kh-text-[32px] kh-font-semibold kh-text-gold-500 md:kh-text-[40px]" }, config.heroHighlightText),
-                React.createElement("span", { className: "kh-text-[36px] kh-font-semibold kh-text-white md:kh-text-[48px]" }, config.heroTitle)),
-            React.createElement("div", { className: "kh-max-w-[560px] kh-space-y-4 kh-text-[15px] kh-leading-relaxed kh-text-white/90" }, paragraphs.map((paragraph, index) => (React.createElement("p", { key: index }, paragraph))))),
-        hasSignature ? (React.createElement("div", { className: "kh-flex kh-items-center kh-gap-5 kh-pt-2" },
+    return (React.createElement("div", { className: "kh-flex kh-h-full kh-flex-col kh-justify-center kh-gap-10 kh-py-2 lg:kh-gap-12" },
+        React.createElement("div", { className: "kh-flex kh-flex-col kh-gap-6" },
+            React.createElement("h1", { className: "kh-flex kh-max-w-[560px] kh-flex-col kh-gap-2 kh-leading-none" },
+                React.createElement("span", { className: "kh-text-[32px] kh-font-medium kh-leading-[1.1] kh-text-gold-600" }, config.heroHighlightText),
+                React.createElement("span", { className: "kh-text-[48px] kh-font-semibold kh-leading-[1.05] kh-tracking-[-0.02em] kh-text-white xl:kh-text-[64px]" }, config.heroTitle)),
+            React.createElement("div", { className: "kh-max-w-[600px] kh-space-y-4 kh-text-[15px] kh-leading-[1.65] kh-text-[#D7DBE4]" }, paragraphs.map((paragraph, index) => (React.createElement("p", { key: index }, paragraph))))),
+        hasSignature ? (React.createElement("div", { className: "kh-flex kh-max-w-[530px] kh-items-center kh-gap-4" },
             React.createElement("img", { src: photoUrl, alt: "", className: "kh-h-16 kh-w-16 kh-shrink-0 kh-rounded-full kh-object-cover" }),
-            React.createElement("div", { className: "kh-flex kh-min-w-0 kh-flex-1 kh-items-center kh-justify-between kh-gap-6" },
-                React.createElement("div", { className: "kh-flex kh-flex-col kh-gap-0.5" },
-                    config.execSignatureName ? (React.createElement("p", { className: "kh-text-sm kh-font-normal kh-leading-snug kh-text-white md:kh-text-[15px]" }, config.execSignatureName)) : null,
-                    config.execSignatureTitle ? (React.createElement("p", { className: "kh-text-lg kh-font-semibold kh-leading-tight kh-text-white md:kh-text-xl" }, config.execSignatureTitle)) : null),
-                signatureUrl ? (React.createElement("img", { src: signatureUrl, alt: "", className: "kh-shrink-0 kh-object-contain", style: { width: SIGNATURE_WIDTH_PX, height: SIGNATURE_HEIGHT_PX } })) : null))) : null));
+            React.createElement("div", { className: "kh-flex kh-min-w-0 kh-flex-col kh-gap-1" },
+                config.execSignatureName ? (React.createElement("p", { className: "kh-text-sm kh-font-normal kh-leading-snug kh-text-white/90" }, config.execSignatureName)) : null,
+                config.execSignatureTitle ? (React.createElement("p", { className: "kh-text-2xl kh-font-semibold kh-leading-tight kh-text-white" }, config.execSignatureTitle)) : null),
+            signatureUrl ? React.createElement(ExecSignature, { url: signatureUrl }) : null)) : null));
 };
 exports.Hero = Hero;
 exports.default = exports.Hero;

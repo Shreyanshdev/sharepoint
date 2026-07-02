@@ -34,9 +34,9 @@ exports.KhRoot = void 0;
 const React = __importStar(require("react"));
 const cn_1 = require("../../utils/cn");
 const injectStyles_1 = require("../../styles/injectStyles");
-const KhRoot = ({ children, className }) => {
+const KhRoot = ({ children, className, 'data-kh-chrome-region': chromeRegion }) => {
     (0, injectStyles_1.ensureKhStyles)();
-    return React.createElement("div", { className: (0, cn_1.cn)('kh-root', className) }, children);
+    return (React.createElement("div", { className: (0, cn_1.cn)('kh-root', className), "data-kh-chrome-region": chromeRegion }, children));
 };
 exports.KhRoot = KhRoot;
 exports.default = exports.KhRoot;

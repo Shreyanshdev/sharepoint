@@ -16,6 +16,7 @@ const outDir = path.join(repoRoot, 'assets');
 /** @type {{ svg: string; imageId: string; outName: string; baseDir?: string }[]} */
 const EXTRACTIONS = [
   { svg: 'Homepage/Header.svg', imageId: 'image0_978_32102', outName: 'hero-background.jpg' },
+  { svg: 'Centralised Document Library.svg', imageId: 'image4_1858_69378', outName: 'hero/herobg-map.jpg', baseDir: cdlDir },
   { svg: 'image.svg', imageId: 'image0_2068_70295', outName: 'hero-background-alt.jpg' },
   { svg: 'Homepage/Header.svg', imageId: 'image1_978_32102', outName: 'bat-logo-header.png' },
   { svg: 'Homepage/Carousel.svg', imageId: 'image0_978_30159', outName: 'featured-video-thumb.jpg' },
@@ -90,19 +91,6 @@ for (const { svg, imageId, outName, baseDir = figmaDir } of EXTRACTIONS) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   const { mime, kb } = writeDataUri(dataUri, outPath);
   console.log(`✓ ${outName} (${mime}, ${kb} KB) ← ${svg}`);
-  ok++;
-}
-
-// Vector signature from Figma (references/finalfigmadesign/Homepage.svg) — white on hero
-const signatureSvgSrc = path.join(figmaDir, 'Homepage.svg');
-const signatureSvgDest = path.join(outDir, 'hero/exec-signature.svg');
-if (fs.existsSync(signatureSvgSrc)) {
-  const whiteSig = fs
-    .readFileSync(signatureSvgSrc, 'utf8')
-    .replace('fill="black"', 'fill="white"');
-  fs.mkdirSync(path.dirname(signatureSvgDest), { recursive: true });
-  fs.writeFileSync(signatureSvgDest, whiteSig);
-  console.log('✓ hero/exec-signature.svg ← Homepage.svg (white fill)');
   ok++;
 }
 

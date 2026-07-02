@@ -13,25 +13,77 @@ export interface IHeroProps {
 /** Figma CDL exact signature dimensions (mask5_1858_69378). */
 const SIGNATURE_WIDTH_PX = 114.37;
 const SIGNATURE_HEIGHT_PX = 46.73;
+/** Figma mask5 fill on hero — off-white signature stroke. */
+const SIGNATURE_FILL = '#EBECDC';
 
-/** Left-side tint so hero copy stays readable over the SVG map texture. */
-const HERO_GRADIENT =
-  'linear-gradient(90deg, rgba(22, 27, 59, 0.92) 0%, rgba(22, 27, 59, 0.55) 45%, rgba(14, 43, 99, 0.15) 72%, transparent 100%)';
+/** Renders Figma CDL signature: image6 alpha mask + solid fill (not raw PNG colors). */
+const ExecSignature: React.FC<{ url: string }> = ({ url }) => (
+  <span
+    className="kh-ml-1 kh-inline-block kh-shrink-0"
+    style={{
+      width: SIGNATURE_WIDTH_PX,
+      height: SIGNATURE_HEIGHT_PX,
+      backgroundColor: SIGNATURE_FILL,
+      WebkitMaskImage: `url("${url}")`,
+      maskImage: `url("${url}")`,
+      WebkitMaskSize: '100% 100%',
+      maskSize: '100% 100%',
+      WebkitMaskRepeat: 'no-repeat',
+      maskRepeat: 'no-repeat',
+      WebkitMaskPosition: 'center',
+      maskPosition: 'center',
+    }}
+    aria-hidden
+  />
+);
 
-export function getHeroBackgroundStyle(config: IHomeConfig): React.CSSProperties {
-  const bgUrl = config.heroBackgroundUrl?.trim() || HERO_BACKGROUND_URL;
-  if (!bgUrl) {
-    return { backgroundColor: '#0E2B63' };
+/** Figma CDL hero band — base + cyan multiply overlay, then 20% map texture. */
+const HERO_BASE_GRADIENT = 'linear-gradient(180deg, #004F9F 0%, #0E2B63 100%)';
+const HERO_CYAN_OVERLAY =
+  'linear-gradient(180deg, rgba(0, 79, 159, 0.5) 0%, rgba(0, 177, 235, 0.5) 100%)';
+
+/** Layered hero backdrop matching Figma CDL stack (gradients under map at 20% opacity). */
+export const HeroBackgroundLayers: React.FC<{ heroBackgroundUrl?: string }> = ({
+  heroBackgroundUrl,
+}) => {
+  const mapUrl = heroBackgroundUrl?.trim() || HERO_BACKGROUND_URL;
+  if (!mapUrl) {
+    return (
+      <div
+        className="kh-pointer-events-none kh-absolute kh-inset-0"
+        style={{ background: HERO_BASE_GRADIENT }}
+        aria-hidden
+      />
+    );
   }
-  return {
-    backgroundImage: `${HERO_GRADIENT}, url("${bgUrl}")`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center top',
-  };
-}
+  return (
+    <>
+      <div
+        className="kh-pointer-events-none kh-absolute kh-inset-0"
+        style={{ background: HERO_BASE_GRADIENT }}
+        aria-hidden
+      />
+      <div
+        className="kh-pointer-events-none kh-absolute kh-inset-0"
+        style={{ background: HERO_CYAN_OVERLAY, mixBlendMode: 'multiply' }}
+        aria-hidden
+      />
+      <div
+        className="kh-pointer-events-none kh-absolute kh-inset-0 kh-overflow-hidden"
+        aria-hidden
+      >
+        <img
+          src={mapUrl}
+          alt=""
+          className="kh-h-full kh-w-full kh-object-cover kh-object-top"
+        />
+      </div>
+    </>
+  );
+};
 
 /**
- * FR-HOM-1 — Figma hero executive row: 64px portrait, role + name, 114×47 signature.
+ * FR-HOM-1 — Figma hero: headline stack, body copy, executive row (64px photo + name block + signature).
  */
 export const Hero: React.FC<IHeroProps> = ({ config }) => {
   const paragraphs = config.heroDescription.split(/\n\n+/).filter(Boolean);
@@ -45,18 +97,18 @@ export const Hero: React.FC<IHeroProps> = ({ config }) => {
     Boolean(signatureUrl);
 
   return (
-    <div className="kh-flex kh-h-full kh-flex-col kh-justify-center kh-gap-8 kh-py-4">
-      <div className="kh-flex kh-flex-col kh-gap-5">
-        <h1 className="kh-flex kh-flex-col kh-gap-1 kh-leading-tight">
-          <span className="kh-text-[32px] kh-font-semibold kh-text-gold-500 md:kh-text-[40px]">
+    <div className="kh-flex kh-h-full kh-flex-col kh-justify-center kh-gap-10 kh-py-2 lg:kh-gap-12">
+      <div className="kh-flex kh-flex-col kh-gap-6">
+        <h1 className="kh-flex kh-max-w-[560px] kh-flex-col kh-gap-2 kh-leading-none">
+          <span className="kh-text-[32px] kh-font-medium kh-leading-[1.1] kh-text-gold-600">
             {config.heroHighlightText}
           </span>
-          <span className="kh-text-[36px] kh-font-semibold kh-text-white md:kh-text-[48px]">
+          <span className="kh-text-[48px] kh-font-semibold kh-leading-[1.05] kh-tracking-[-0.02em] kh-text-white xl:kh-text-[64px]">
             {config.heroTitle}
           </span>
         </h1>
 
-        <div className="kh-max-w-[560px] kh-space-y-4 kh-text-[15px] kh-leading-relaxed kh-text-white/90">
+        <div className="kh-max-w-[600px] kh-space-y-4 kh-text-[15px] kh-leading-[1.65] kh-text-[#D7DBE4]">
           {paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
@@ -64,36 +116,27 @@ export const Hero: React.FC<IHeroProps> = ({ config }) => {
       </div>
 
       {hasSignature ? (
-        <div className="kh-flex kh-items-center kh-gap-5 kh-pt-2">
+        <div className="kh-flex kh-max-w-[530px] kh-items-center kh-gap-4">
           <img
             src={photoUrl}
             alt=""
             className="kh-h-16 kh-w-16 kh-shrink-0 kh-rounded-full kh-object-cover"
           />
 
-          <div className="kh-flex kh-min-w-0 kh-flex-1 kh-items-center kh-justify-between kh-gap-6">
-            <div className="kh-flex kh-flex-col kh-gap-0.5">
-              {config.execSignatureName ? (
-                <p className="kh-text-sm kh-font-normal kh-leading-snug kh-text-white md:kh-text-[15px]">
-                  {config.execSignatureName}
-                </p>
-              ) : null}
-              {config.execSignatureTitle ? (
-                <p className="kh-text-lg kh-font-semibold kh-leading-tight kh-text-white md:kh-text-xl">
-                  {config.execSignatureTitle}
-                </p>
-              ) : null}
-            </div>
-
-            {signatureUrl ? (
-              <img
-                src={signatureUrl}
-                alt=""
-                className="kh-shrink-0 kh-object-contain"
-                style={{ width: SIGNATURE_WIDTH_PX, height: SIGNATURE_HEIGHT_PX }}
-              />
+          <div className="kh-flex kh-min-w-0 kh-flex-col kh-gap-1">
+            {config.execSignatureName ? (
+              <p className="kh-text-sm kh-font-normal kh-leading-snug kh-text-white/90">
+                {config.execSignatureName}
+              </p>
+            ) : null}
+            {config.execSignatureTitle ? (
+              <p className="kh-text-2xl kh-font-semibold kh-leading-tight kh-text-white">
+                {config.execSignatureTitle}
+              </p>
             ) : null}
           </div>
+
+          {signatureUrl ? <ExecSignature url={signatureUrl} /> : null}
         </div>
       ) : null}
     </div>

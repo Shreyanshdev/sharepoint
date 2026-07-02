@@ -7,6 +7,7 @@ import {
   PlaceholderName,
 } from '@microsoft/sp-application-base';
 import { ensureSharePointChromeHidden } from '@shared/styles/hideSharePointChrome';
+import { shouldRenderKhChrome } from '@shared/utils/chromeMountGuard';
 import { ChromeApp } from './components/ChromeApp';
 import { initSp, initGraph } from '@services/integration/spfi';
 
@@ -27,6 +28,12 @@ export default class KhChromeApplicationCustomizer extends BaseApplicationCustom
 
   public onInit(): Promise<void> {
     ensureSharePointChromeHidden();
+
+    if (!shouldRenderKhChrome()) {
+      console.info(`[khChrome] duplicate instance skipped (build ${KH_CHROME_BUILD}).`);
+      return Promise.resolve();
+    }
+
     initSp(this.context);
     initGraph(this.context);
     Log.info(LOG_SOURCE, `khChrome initialized (build ${KH_CHROME_BUILD}).`);

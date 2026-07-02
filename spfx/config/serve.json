@@ -2,5 +2,28 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
   "port": 4321,
   "https": true,
-  "initialPage": "https://creonstudio.sharepoint.com/sites/BAT/_layouts/15/workbench.aspx"
+  "initialPage": "https://creonstudio.sharepoint.com/sites/BAT/SitePages/Home.aspx",
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://creonstudio.sharepoint.com/sites/BAT/SitePages/Home.aspx",
+      "customActions": {
+        "40006c61-ebe8-45c3-bd8f-67486428b79f": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {}
+        }
+      }
+    },
+    "workbench": {
+      "pageUrl": "https://creonstudio.sharepoint.com/sites/BAT/_layouts/15/workbench.aspx"
+    },
+    "site": {
+      "pageUrl": "https://creonstudio.sharepoint.com/sites/BAT/SitePages/Home.aspx",
+      "customActions": {
+        "40006c61-ebe8-45c3-bd8f-67486428b79f": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {}
+        }
+      }
+    }
+  }
 }

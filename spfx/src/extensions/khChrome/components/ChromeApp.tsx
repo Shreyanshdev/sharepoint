@@ -47,9 +47,7 @@ export const ChromeApp: React.FC<IChromeAppProps> = ({ context, region }) => {
 
   return (
     <AppProvider context={context}>
-      <KhRoot>
-        {region === 'top' ? <TopChrome /> : <BottomChromeWithConfig />}
-      </KhRoot>
+      <KhRoot data-kh-chrome-region={region}>{region === 'top' ? <TopChrome /> : <BottomChromeWithConfig />}</KhRoot>
     </AppProvider>
   );
 };

@@ -12,11 +12,17 @@ import { ensureKhStyles } from '../../styles/injectStyles';
 export interface IKhRootProps {
   children: React.ReactNode;
   className?: string;
+  /** Marks khChrome top/bottom mounts so duplicate extension instances can be removed. */
+  'data-kh-chrome-region'?: 'top' | 'bottom';
 }
 
-export const KhRoot: React.FC<IKhRootProps> = ({ children, className }) => {
+export const KhRoot: React.FC<IKhRootProps> = ({ children, className, 'data-kh-chrome-region': chromeRegion }) => {
   ensureKhStyles();
-  return <div className={cn('kh-root', className)}>{children}</div>;
+  return (
+    <div className={cn('kh-root', className)} data-kh-chrome-region={chromeRegion}>
+      {children}
+    </div>
+  );
 };
 
 export default KhRoot;

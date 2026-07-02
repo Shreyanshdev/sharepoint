@@ -50,13 +50,14 @@ const HomeContent = () => {
     const webAbsoluteUrl = spfxContext.pageContext.web.absoluteUrl;
     const { config, events, featuredDocuments, mostViewed, trendingTags, experts, loading, addEvent } = (0, useHomeData_1.useHomeData)();
     const [isAddEventOpen, setIsAddEventOpen] = React.useState(false);
-    return (React.createElement("div", { className: "kh-relative kh-w-full kh-overflow-x-hidden kh-bg-white" },
-        React.createElement("section", { className: "kh-relative kh-w-full kh-bg-navy-950", style: (0, Hero_1.getHeroBackgroundStyle)(config) },
-            React.createElement("div", { className: `kh-mx-auto kh-px-6 kh-pb-20 kh-pt-8 md:kh-px-10 lg:kh-px-12 ${home_1.HOME_MAX_WIDTH_CLASS}` },
-                React.createElement("div", { className: "kh-grid kh-grid-cols-1 kh-items-center kh-gap-10 xl:kh-grid-cols-12 xl:kh-gap-8" },
-                    React.createElement("div", { className: "xl:kh-col-span-7" },
+    return (React.createElement("div", { className: "kh-relative kh-w-full kh-bg-white" },
+        React.createElement("section", { className: "kh-relative kh-w-screen kh-ml-[calc(50%_-_50vw)] kh-mr-[calc(50%_-_50vw)] kh-overflow-hidden kh-bg-[#0E2B63]" },
+            React.createElement(Hero_1.HeroBackgroundLayers, { heroBackgroundUrl: config.heroBackgroundUrl }),
+            React.createElement("div", { className: `kh-relative kh-z-10 kh-mx-auto kh-px-6 kh-pb-20 kh-pt-8 md:kh-px-10 lg:kh-px-12 ${home_1.HOME_MAX_WIDTH_CLASS}` },
+                React.createElement("div", { className: "kh-grid kh-grid-cols-1 kh-items-center kh-gap-10 xl:kh-grid-cols-[minmax(0,1fr)_680px] xl:kh-gap-8" },
+                    React.createElement("div", null,
                         React.createElement(Hero_1.Hero, { config: config })),
-                    React.createElement("div", { className: "xl:kh-col-span-5 xl:kh-justify-self-end xl:kh-pt-4" },
+                    React.createElement("div", { className: "xl:kh-w-full xl:kh-min-w-0 xl:kh-justify-self-end xl:kh-pt-4" },
                         React.createElement(FeaturedVideo_1.FeaturedVideo, { config: config }))))),
         React.createElement("section", { className: "kh-relative kh-z-10 kh--mt-14 kh-rounded-t-[40px] kh-bg-white kh-px-6 kh-py-10 md:kh-px-10 lg:kh-px-12" },
             React.createElement("div", { className: `kh-mx-auto ${home_1.HOME_MAX_WIDTH_CLASS}` },

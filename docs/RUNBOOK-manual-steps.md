@@ -23,22 +23,24 @@ Everything **buildable** is done and verified locally (`heft build` green, `.spp
 
 ## PART 1 — See it running locally (Sprint 1 runtime proof, quick)
 
-Proves the Tailwind pipeline renders in a real SharePoint context (hosted workbench).
+**Fast dev (recommended):** hot reload from localhost — no `.sppkg` deploy.
 
-1. Point the workbench at a site you can access — edit `spfx/config/serve.json`:
-   ```json
-   "initialPage": "https://<tenant>.sharepoint.com/sites/<yoursite>/_layouts/15/workbench.aspx"
-   ```
-2. Trust the local dev certificate (first time only):
-   ```bash
-   npx heft trust-dev-cert
-   ```
-3. Start the workbench (auto-runs the Tailwind precompile first):
-   ```bash
-   npm start
-   ```
-4. In the workbench canvas, click **+** → add **KH Home**.
-5. **Verify:** the probe card renders with **navy background, rounded corners, white pill** → `kh-` utilities work under `.kh-root`. Glance at the suite bar / command bar — unchanged → Preflight-off isolation holds.
+```bash
+cd spfx
+npx heft trust-dev-cert    # first time only
+npm run dev                # or ../dev.sh from repo root
+```
+
+Edit TSX → save → browser refreshes. When done, deploy with `npm run deploy:package` + `../deploy.sh`.
+
+**Workbench-only proof** (Tailwind pipeline in SharePoint context):
+
+1. Point the workbench at a site you can access — edit `spfx/config/serve.json` if needed.
+2. Start dev: `npm run dev` (or `npm start` without Tailwind watch).
+3. In the workbench canvas, click **+** → add **KH Home**.
+4. **Verify:** the probe card renders with **navy background, rounded corners, white pill** → `kh-` utilities work under `.kh-root`.
+
+**Full site preview** (chrome extension + real page): `npm run dev:site`
 
 > The fuller isolation proof (SharePoint global styles vs `kh-` specificity, first-paint budget) is best confirmed on a **real deployed page** — Part 5.
 

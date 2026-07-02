@@ -5,7 +5,7 @@ import { AppProvider, useAppContext } from '@context/AppContext';
 import { HOME_MAX_WIDTH_CLASS } from '@constants/home';
 import { resolveNavUrl } from '@utils/resolveNavUrl';
 import { useHomeData } from '../hooks/useHomeData';
-import { Hero, getHeroBackgroundStyle } from './Hero';
+import { Hero, HeroBackgroundLayers } from './Hero';
 import { FeaturedVideo } from './FeaturedVideo';
 import { QuickLinks } from './QuickLinks';
 import { UpcomingEvents } from './UpcomingEvents';
@@ -33,15 +33,18 @@ const HomeContent: React.FC = () => {
   const [isAddEventOpen, setIsAddEventOpen] = React.useState(false);
 
   return (
-    <div className="kh-relative kh-w-full kh-overflow-x-hidden kh-bg-white">
-      {/* Hero band — full bleed navy + background image */}
-      <section className="kh-relative kh-w-full kh-bg-navy-950" style={getHeroBackgroundStyle(config)}>
-        <div className={`kh-mx-auto kh-px-6 kh-pb-20 kh-pt-8 md:kh-px-10 lg:kh-px-12 ${HOME_MAX_WIDTH_CLASS}`}>
-          <div className="kh-grid kh-grid-cols-1 kh-items-center kh-gap-10 xl:kh-grid-cols-12 xl:kh-gap-8">
-            <div className="xl:kh-col-span-7">
+    <div className="kh-relative kh-w-full kh-bg-white">
+      {/* Hero band — breaks out of SharePoint's canvas/zone padding to reach the true viewport edges. The ancestor must NOT have overflow-x:hidden or this negative-margin trick gets clipped; kh-overflow-x-hidden was removed from the outer wrapper for that reason (Tailwind arbitrary values need `_` for spaces inside calc()). */}
+      <section className="kh-relative kh-w-screen kh-ml-[calc(50%_-_50vw)] kh-mr-[calc(50%_-_50vw)] kh-overflow-hidden kh-bg-[#0E2B63]">
+        <HeroBackgroundLayers heroBackgroundUrl={config.heroBackgroundUrl} />
+        <div
+          className={`kh-relative kh-z-10 kh-mx-auto kh-px-6 kh-pb-20 kh-pt-8 md:kh-px-10 lg:kh-px-12 ${HOME_MAX_WIDTH_CLASS}`}
+        >
+          <div className="kh-grid kh-grid-cols-1 kh-items-center kh-gap-10 xl:kh-grid-cols-[minmax(0,1fr)_680px] xl:kh-gap-8">
+            <div>
               <Hero config={config} />
             </div>
-            <div className="xl:kh-col-span-5 xl:kh-justify-self-end xl:kh-pt-4">
+            <div className="xl:kh-w-full xl:kh-min-w-0 xl:kh-justify-self-end xl:kh-pt-4">
               <FeaturedVideo config={config} />
             </div>
           </div>

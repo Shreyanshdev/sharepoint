@@ -8,6 +8,15 @@ const spfi_1 = require("@services/integration/spfi");
 const logger_1 = require("@services/integration/logger");
 const lists_1 = require("@constants/lists");
 const home_1 = require("@constants/home");
+/** Avoid "Welcome to" + "Welcome to the Knowledge Hub" when CMS stores the full headline in heroTitle. */
+function normalizeHomeConfig(config) {
+    const highlight = config.heroHighlightText.trim();
+    let title = config.heroTitle.trim();
+    if (highlight && title.toLowerCase().startsWith(highlight.toLowerCase())) {
+        title = title.slice(highlight.length).trim();
+    }
+    return title === config.heroTitle ? config : Object.assign(Object.assign({}, config), { heroTitle: title });
+}
 /**
  * Reads the active KhHomeConfig row (IsActive=true) and parses ConfigJson into
  * IHomeConfig. Falls back to DEFAULT_HOME_CONFIG on any read/parse failure so a
@@ -25,7 +34,7 @@ async function getHomeConfig() {
             return home_1.DEFAULT_HOME_CONFIG;
         }
         const parsed = JSON.parse(items[0].ConfigJson);
-        return Object.assign(Object.assign({}, home_1.DEFAULT_HOME_CONFIG), parsed);
+        return normalizeHomeConfig(Object.assign(Object.assign({}, home_1.DEFAULT_HOME_CONFIG), parsed));
     }
     catch (err) {
         logger_1.logger.error('HomeConfigService', 'Failed to load KhHomeConfig — using bundled default', err);

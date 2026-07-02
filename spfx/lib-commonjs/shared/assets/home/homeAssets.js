@@ -7,7 +7,7 @@ exports.EVENT_CARD_PHOTO_URL = exports.QUICK_LINK_TILE_URLS = exports.FEATURED_V
  */
 exports.HERO_BACKGROUND_URL = require('./herobg.svg');
 exports.EXEC_PHOTO_URL = require('./exec-photo.png');
-/** Figma handwritten signature PNG (114.37×46.73 in CDL). */
+/** Figma CDL handwritten signature (image6_1858_69378, mask5) — rendered white on hero. */
 exports.EXEC_SIGNATURE_URL = require('./exec-signature.png');
 exports.FEATURED_VIDEO_SLIDES = [
     require('./hero-slide-1.svg'),

@@ -13,6 +13,18 @@ interface IConfigListItem {
   ConfigJson: string;
 }
 
+/** Avoid "Welcome to" + "Welcome to the Knowledge Hub" when CMS stores the full headline in heroTitle. */
+function normalizeHomeConfig(config: IHomeConfig): IHomeConfig {
+  const highlight = config.heroHighlightText.trim();
+  let title = config.heroTitle.trim();
+
+  if (highlight && title.toLowerCase().startsWith(highlight.toLowerCase())) {
+    title = title.slice(highlight.length).trim();
+  }
+
+  return title === config.heroTitle ? config : { ...config, heroTitle: title };
+}
+
 /**
  * Reads the active KhHomeConfig row (IsActive=true) and parses ConfigJson into
  * IHomeConfig. Falls back to DEFAULT_HOME_CONFIG on any read/parse failure so a
@@ -32,7 +44,7 @@ export async function getHomeConfig(): Promise<IHomeConfig> {
     }
 
     const parsed = JSON.parse(items[0].ConfigJson) as Partial<IHomeConfig>;
-    return { ...DEFAULT_HOME_CONFIG, ...parsed };
+    return normalizeHomeConfig({ ...DEFAULT_HOME_CONFIG, ...parsed });
   } catch (err) {
     logger.error('HomeConfigService', 'Failed to load KhHomeConfig — using bundled default', err);
     return DEFAULT_HOME_CONFIG;

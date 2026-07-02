@@ -28,6 +28,7 @@ const ReactDom = __importStar(require("react-dom"));
 const sp_core_library_1 = require("@microsoft/sp-core-library");
 const sp_application_base_1 = require("@microsoft/sp-application-base");
 const hideSharePointChrome_1 = require("@shared/styles/hideSharePointChrome");
+const chromeMountGuard_1 = require("@shared/utils/chromeMountGuard");
 const ChromeApp_1 = require("./components/ChromeApp");
 const spfi_1 = require("@services/integration/spfi");
 const LOG_SOURCE = 'KhChromeApplicationCustomizer';
@@ -63,6 +64,10 @@ class KhChromeApplicationCustomizer extends sp_application_base_1.BaseApplicatio
     }
     onInit() {
         (0, hideSharePointChrome_1.ensureSharePointChromeHidden)();
+        if (!(0, chromeMountGuard_1.shouldRenderKhChrome)()) {
+            console.info(`[khChrome] duplicate instance skipped (build ${KH_CHROME_BUILD}).`);
+            return Promise.resolve();
+        }
         (0, spfi_1.initSp)(this.context);
         (0, spfi_1.initGraph)(this.context);
         sp_core_library_1.Log.info(LOG_SOURCE, `khChrome initialized (build ${KH_CHROME_BUILD}).`);

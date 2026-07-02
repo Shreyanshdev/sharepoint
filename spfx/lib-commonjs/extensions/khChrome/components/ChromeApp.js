@@ -60,7 +60,7 @@ const ChromeApp = ({ context, region }) => {
     (0, spfi_1.initSp)(context);
     (0, spfi_1.initGraph)(context);
     return (React.createElement(AppContext_1.AppProvider, { context: context },
-        React.createElement(KhRoot_1.KhRoot, null, region === 'top' ? React.createElement(TopChrome_1.TopChrome, null) : React.createElement(BottomChromeWithConfig, null))));
+        React.createElement(KhRoot_1.KhRoot, { "data-kh-chrome-region": region }, region === 'top' ? React.createElement(TopChrome_1.TopChrome, null) : React.createElement(BottomChromeWithConfig, null))));
 };
 exports.ChromeApp = ChromeApp;
 exports.default = exports.ChromeApp;

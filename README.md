@@ -17,8 +17,38 @@ cd spfx
 npm install
 npm run verify     # lint + dependency-cruiser (boundaries) + scss-guard + tests
 npm run build      # heft build
-npm start          # local workbench (serve.json)
 npm run package    # production .sppkg + OPC-safe asset validation
+```
+
+## Fast local development (no deploy)
+
+Use the **webpack dev server** — bundles load from `https://localhost:4321` with hot reload. No `.sppkg` build or App Catalog upload until you are happy.
+
+**First time only** (trust the local HTTPS cert):
+```bash
+cd spfx
+npx heft trust-dev-cert
+```
+
+**Start dev** (Tailwind watch + SPFx hot reload):
+```bash
+./dev.sh
+# or: cd spfx && npm run dev
+```
+
+Browser opens the SharePoint **hosted workbench**. Click **+** → add **KH Home**. Edit TSX/CSS — save — page refreshes automatically.
+
+| Command | Use when |
+|---------|----------|
+| `npm run dev` | Workbench — web part only (fastest) |
+| `npm run dev:site` | Real BAT home page + chrome extension |
+| `npm start` | Same as dev but without Tailwind watch |
+| `npm run storybook` | UI components only (no SharePoint) |
+
+When satisfied, ship to production:
+```bash
+cd spfx && npm run deploy:package
+cd .. && ./deploy.sh
 ```
 
 ## Architecture highlights

@@ -6,7 +6,7 @@ export const HERO_BACKGROUND_URL: string = require('./herobg.svg');
 
 export const EXEC_PHOTO_URL: string = require('./exec-photo.png');
 
-/** Figma handwritten signature PNG (114.37×46.73 in CDL). */
+/** Figma CDL handwritten signature (image6_1858_69378, mask5) — rendered white on hero. */
 export const EXEC_SIGNATURE_URL: string = require('./exec-signature.png');
 
 export const FEATURED_VIDEO_SLIDES: string[] = [
