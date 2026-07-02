@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "declaration": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "outDir": "lib",
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["webpack-env", "jest"],
+    "lib": ["es2017", "dom", "dom.iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["src/shared/*"],
+      "@ui/*": ["src/shared/components/ui/*"],
+      "@composite/*": ["src/shared/components/composite/*"],
+      "@services/*": ["src/shared/services/*"],
+      "@models/*": ["src/shared/models/*"],
+      "@cms/*": ["src/shared/cms/*"],
+      "@hooks/*": ["src/shared/hooks/*"],
+      "@context/*": ["src/shared/context/*"],
+      "@utils/*": ["src/shared/utils/*"],
+      "@constants/*": ["src/shared/constants/*"],
+      "@theme/*": ["src/shared/theme/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "lib", "temp", "dist", "src/**/*.stories.tsx"]
+}

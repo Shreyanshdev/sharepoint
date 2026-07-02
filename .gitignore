@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# SPFx / Heft build output
+spfx/lib/
+spfx/dist/
+spfx/temp/
+spfx/release/
+spfx/.heft/build-cache/
+*.sppkg
+spfx/sharepoint/solution/*.sppkg
+spfx/sharepoint/*.sppkg
+spfx/sharepoint/solution/debug/
+
+# Tests / coverage
+coverage/
+spfx/temp/jest/
+
+# Tooling
+.eslintcache
+*.log
+npm-debug.log*
+
+# Generated (Tailwind precompile — doc 03 F-3)
+spfx/.tmp/
+spfx/src/shared/styles/kh-styles.ts
+
+# Env / secrets (NFR-SEC-3 — never commit)
+.env
+.env.*
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+*storybook.log
+storybook-static

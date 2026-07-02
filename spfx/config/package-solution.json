@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "bat-knowledge-hub-client-side-solution",
+    "id": "210a2c19-0bb9-4f8a-9571-a8bfee36814a",
+    "version": "2.0.8.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "BAT Knowledge Hub",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": ""
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "BAT Knowledge Hub portal"
+      },
+      "longDescription": {
+        "default": "Centralized, governed knowledge management portal for BAT."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "BAT Knowledge Hub - App Deployment",
+        "description": "Deploys the BAT Knowledge Hub web parts and chrome extension.",
+        "id": "ffe5af15-4af7-4f9a-acd5-8d73fe8af401",
+        "version": "2.0.8.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/bat-knowledge-hub-solution.sppkg"
+  }
+}

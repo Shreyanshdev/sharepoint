@@ -1,0 +1,17 @@
+{
+  "extends": "@rushstack/heft-jest-plugin/includes/jest-web.config.json",
+  "moduleNameMapper": {
+    "^@shared/(.*)$": "<rootDir>/lib-commonjs/shared/$1",
+    "^@ui/(.*)$": "<rootDir>/lib-commonjs/shared/components/ui/$1",
+    "^@composite/(.*)$": "<rootDir>/lib-commonjs/shared/components/composite/$1",
+    "^@services/(.*)$": "<rootDir>/lib-commonjs/shared/services/$1",
+    "^@models/(.*)$": "<rootDir>/lib-commonjs/shared/models/$1",
+    "^@cms/(.*)$": "<rootDir>/lib-commonjs/shared/cms/$1",
+    "^@hooks/(.*)$": "<rootDir>/lib-commonjs/shared/hooks/$1",
+    "^@context/(.*)$": "<rootDir>/lib-commonjs/shared/context/$1",
+    "^@utils/(.*)$": "<rootDir>/lib-commonjs/shared/utils/$1",
+    "^@constants/(.*)$": "<rootDir>/lib-commonjs/shared/constants/$1",
+    "^@theme/(.*)$": "<rootDir>/lib-commonjs/shared/theme/$1",
+    "\\.(css|scss)$": "<rootDir>/config/jest/style-mock.js"
+  }
+}

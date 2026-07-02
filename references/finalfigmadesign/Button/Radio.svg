@@ -1,0 +1,18 @@
+<svg width="64" height="104" viewBox="0 0 64 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="63" height="103" rx="4.5" stroke="#9747FF" stroke-dasharray="10 5"/>
+<g clip-path="url(#clip0_1595_79804)">
+<rect x="20.5" y="20.5" width="19" height="19" rx="9.5" stroke="#0E2B63"/>
+</g>
+<g clip-path="url(#clip1_1595_79804)">
+<rect x="20.5" y="64.5" width="19" height="19" rx="9.5" stroke="#004F9F"/>
+<circle cx="30" cy="74" r="5" fill="#004F9F"/>
+</g>
+<defs>
+<clipPath id="clip0_1595_79804">
+<rect width="20" height="20" fill="white" transform="translate(20 20)"/>
+</clipPath>
+<clipPath id="clip1_1595_79804">
+<rect width="20" height="20" fill="white" transform="translate(20 64)"/>
+</clipPath>
+</defs>
+</svg>

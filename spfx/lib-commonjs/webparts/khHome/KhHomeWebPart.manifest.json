@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "ab8b9508-e8ab-42a3-95e0-0c5bbfaef20b",
+  "alias": "KhHomeWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart"
+  ],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "BAT Knowledge Hub"
+      },
+      "title": {
+        "default": "KH Home"
+      },
+      "description": {
+        "default": "BAT Knowledge Hub home page."
+      },
+      "officeFabricIconFontName": "Home",
+      "properties": {}
+    }
+  ]
+}

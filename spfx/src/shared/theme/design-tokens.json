@@ -1,0 +1,40 @@
+{
+  "_note": "SINGLE SOURCE OF DESIGN TOKENS (DS-1). Extracted from Figma SVGs (planning doc 03 §6). Consumed by config/tailwind.preset.js (CSS) and shared/theme/tokens.ts (TS for charts/SVG/Fluent). Keep pixel-perfect to Figma.",
+  "colors": {
+    "navy":    { "950": "#161B3B", "900": "#0E2B63" },
+    "blue":    { "700": "#004F9F", "600": "#1C57C9" },
+    "gold":    { "600": "#F6BD00", "500": "#FFBB00", "400": "#FFD75E" },
+    "cyan":    { "400": "#00B1EB", "300": "#4DD3FF" },
+    "green":   { "500": "#50AF47", "400": "#AFCA0B" },
+    "magenta": { "500": "#E72582" },
+    "purple":  { "700": "#300098", "500": "#5A328A" },
+    "orange":  { "600": "#E86400", "500": "#EF7D00" },
+    "ink":     { "900": "#222222", "800": "#323130", "700": "#333334", "500": "#605E5C" },
+    "slate":   { "400": "#9198A5" },
+    "border":  { "300": "#D7DBE4", "200": "#E1E6EC" },
+    "surface": { "50": "#F2F5F9", "25": "#F9F7F7" },
+    "white":   "#FFFFFF"
+  },
+  "fileTypeColors": {
+    "word": "#004F9F",
+    "excel": "#03787C",
+    "powerpoint": "#C43E1C",
+    "pdf": "#E72582",
+    "onenote": "#5A328A",
+    "folder": "#FFBB00",
+    "generic": "#9198A5"
+  },
+  "chartCategorical": ["#FFBB00", "#E72582", "#5A328A", "#00B1EB", "#50AF47", "#EF7D00"],
+  "chartBarGradient": ["#AFCA0B", "#50AF47"],
+  "radius": { "sm": "4px", "md": "8px", "lg": "12px", "xl": "16px", "2xl": "20px", "pill": "9999px" },
+  "shadow": {
+    "card": "0 1px 3px rgba(14,43,99,0.08)",
+    "elevated": "0 8px 24px rgba(14,43,99,0.12)"
+  },
+  "font": {
+    "sans": ["Inter", "Segoe UI", "system-ui", "-apple-system", "sans-serif"]
+  },
+  "screens": {
+    "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px", "2xl": "1536px", "3xl": "1920px"
+  }
+}
